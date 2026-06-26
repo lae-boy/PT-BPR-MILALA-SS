@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Promosi Interaktif - BPR MILALA SS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Poppins', sans-serif; background-color: #0f172a; }
+.slide-enter { animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-exit { animation: slideOut 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes slideIn { from { opacity: 0; transform: scale(0.95) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes slideOut { from { opacity: 1; transform: scale(1) translateY(0); } to { opacity: 0; transform: scale(1.05) translateY(-20px); } }
+.glow-gold { text-shadow: 0 0 12px rgba(234, 179, 8, 0.4); }
+.pulse-glow { animation: pulseGlow 2s infinite; }
+@keyframes pulseGlow { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); } 50% { transform: scale(1.03); box-shadow: 0 0 20px 10px rgba(234, 179, 8, 0); } }
+.ken-burns { animation: kenBurns 15s ease-out infinite alternate; }
+@keyframes kenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+.tap-overlay {
+  position: absolute; inset: 0; background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(6px); z-index: 50; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; cursor: pointer;
+}
+@keyframes bounce { 0%, 100% { transform: translateY(-15%); animation-timing-function: cubic-bezier(0.8,0,1,1); } 50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); } }
+.animate-bounce { animation: bounce 1s infinite; }
+</style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+<header class="w-full bg-slate-900/90 backdrop-blur-md border-b border-slate-800 py-3 px-4 md:px-8 flex justify-between items-center z-50 sticky top-0">
+  <div class="flex items-center gap-3">
+    <div class="bg-blue-900 text-white font-black px-3 py-1 rounded text-sm tracking-wider border border-blue-400">BPR MILALA</div>
+    <div class="bg-red-600 text-white font-bold px-2 py-0.5 rounded text-xs">OJK</div>
+  </div>
+  <div class="hidden md:flex items-center gap-2 text-xs text-slate-400">
+    <span class="inline-block w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
+    <span>Diawasi oleh OJK</span>
+  </div>
+  <div>
+    <a href="https://wa.me/6282276923388" target="_blank" class="bg-green-600 hover:bg-green-500 transition-all text-white font-semibold text-xs md:text-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
+      <i data-lucide="phone-call" class="w-4 h-4"></i> Hubungi Marketing
+    </a>
+  </div>
+</header>
+
+<main class="flex-grow flex items-center justify-center p-4 md:p-6">
+  <div class="w-full max-w-md bg-slate-900 border-4 border-slate-800 rounded-3xl overflow-hidden shadow-2xl relative flex flex-col justify-between" style="aspect-ratio: 9/16; max-height: 85vh;">
+
+    <!-- Progress Bar Atas -->
+    <div class="absolute top-0 left-0 w-full h-1.5 bg-slate-800 flex z-30">
+      <div id="progress-1" class="h-full bg-yellow-500 transition-all duration-100 ease-linear" style="width: 0%"></div>
+      <div id="progress-2" class="h-full bg-yellow-500 transition-all duration-100 ease-linear" style="width: 0%"></div>
+      <div id="progress-3" class="h-full bg-yellow-500 transition-all duration-100 ease-linear" style="width: 0%"></div>
+      <div id="progress-4" class="h-full bg-yellow-500 transition-all duration-100 ease-linear" style="width: 0%"></div>
+    </div>
+
+    <div class="relative w-full h-full flex-grow overflow-hidden flex flex-col">
+      <!-- File Audio Utama (Ganti musik.mp3 dengan URL lagu Anda) -->
+      <audio id="bg-music" loop src="musik.mp3"></audio>
+      <audio id="transition-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav"></audio>
+
+      <!-- Overlay Ketuk Layar (Wajib untuk bypass aturan Autoplay Browser) -->
+      <div id="tap-overlay" class="tap-overlay" onclick="unmuteAndPlay()">
+        <i data-lucide="volume-2" class="w-16 h-16 text-yellow-400 mb-3 animate-bounce"></i>
+        <p class="text-white font-bold text-lg">Ketuk Layar Untuk Suara 🔊</p>
+        <p class="text-slate-300 text-xs mt-1">Mulai presentasi dengan musik latar</p>
+      </div>
+
+      <!-- SLIDE 1: INTRO -->
+      <div id="slide-1" class="absolute inset-0 w-full h-full flex flex-col justify-between p-6 bg-gradient-to-b from-blue-950 via-slate-900 to-blue-950 z-20">
+        <div class="absolute inset-0 z-0 opacity-20 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80" alt="Rumah" class="w-full h-full object-cover ken-burns">
+        </div>
+        <div class="relative z-10 text-center mt-6">
+          <span class="bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 text-xs font-bold px-3 py-1.5 rounded-full tracking-wide uppercase">SOLUSI DANA CEPAT</span>
+          <h1 class="text-3xl font-extrabold text-white mt-4 tracking-tight leading-tight">PINJAMAN JAMINAN <br><span class="text-yellow-400 glow-gold">SURAT TANAH</span></h1>
+          <p class="text-red-500 font-bold bg-white/95 text-sm py-1 px-4 rounded-md shadow-md inline-block mt-4 tracking-wider animate-bounce">TANPA BI CHECKING!</p>
+        </div>
+        <div class="relative z-10 my-auto text-center px-2">
+          <div class="w-36 h-36 mx-auto mb-4 bg-slate-800/80 rounded-full border border-yellow-500/40 flex items-center justify-center p-3">
+            <i data-lucide="home" class="w-16 h-16 text-yellow-400 animate-pulse"></i>
+          </div>
+          <p class="text-sm text-slate-300">Butuh modal kerja atau dana darurat? Cairkan nilai aset tanah atau ruko Anda sekarang!</p>
+        </div>
+        <div class="relative z-10 bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center mb-14">
+          <div class="flex justify-center gap-4 text-xs text-slate-300">
+            <div class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i><span>SHM / Camat / Notaris</span></div>
+            <div class="flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-yellow-500"></i><span>Maks. 1 Minggu Cair!</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: KEUNGGULAN -->
+      <div id="slide-2" class="absolute inset-0 w-full h-full flex flex-col justify-between p-6 bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 z-10 hidden">
+        <div class="text-center mt-4">
+          <h2 class="text-2xl font-bold text-white tracking-wide">MENGAPA MEMILIH</h2>
+          <p class="text-yellow-400 font-extrabold text-xl tracking-wider uppercase">PT BPR MILALA SS?</p>
+          <div class="w-16 h-1 bg-yellow-400 mx-auto mt-2 rounded"></div>
+        </div>
+        <div class="space-y-3 my-auto">
+          <div class="flex items-start gap-4 bg-slate-800/40 border border-slate-700/50 p-3 rounded-xl">
+            <div class="bg-yellow-500 text-slate-950 p-2 rounded-lg shrink-0"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+            <div><h3 class="text-sm font-bold text-yellow-400">Agunan Fleksibel</h3><p class="text-xs text-slate-300 mt-0.5">Menerima SHM hingga Surat Tingkat Camat/Notaris.</p></div>
+          </div>
+          <div class="flex items-start gap-4 bg-slate-800/40 border border-slate-700/50 p-3 rounded-xl">
+            <div class="bg-yellow-500 text-slate-950 p-2 rounded-lg shrink-0"><i data-lucide="calendar" class="w-5 h-5"></i></div>
+            <div><h3 class="text-sm font-bold text-yellow-400">Pencairan Pasti</h3><p class="text-xs text-slate-300 mt-0.5">Keputusan pinjaman & dana cair maksimal 1 minggu.</p></div>
+          </div>
+          <div class="flex items-start gap-4 bg-slate-800/40 border border-slate-700/50 p-3 rounded-xl">
+            <div class="bg-yellow-500 text-slate-950 p-2 rounded-lg shrink-0"><i data-lucide="user-x" class="w-5 h-5"></i></div>
+            <div><h3 class="text-sm font-bold text-yellow-400">Tanpa BI Checking</h3><p class="text-xs text-slate-300 mt-0.5">Riwayat pinjaman masa lalu tidak menjadi hambatan utama.</p></div>
+          </div>
+          <div class="flex items-start gap-4 bg-slate-800/40 border border-slate-700/50 p-3 rounded-xl">
+            <div class="bg-yellow-500 text-slate-950 p-2 rounded-lg shrink-0"><i data-lucide="lock" class="w-5 h-5"></i></div>
+            <div><h3 class="text-sm font-bold text-yellow-400">Aman & Resmi</h3><p class="text-xs text-slate-300 mt-0.5">Dokumen aset disimpan aman di brankas bank resmi.</p></div>
+          </div>
+        </div>
+        <div class="text-center text-[10px] text-slate-400 italic mb-14">*Syarat & ketentuan berlaku. Berizin resmi di bawah regulasi OJK.</div>
+      </div>
+
+      <!-- SLIDE 3: SYARAT -->
+      <div id="slide-3" class="absolute inset-0 w-full h-full flex flex-col justify-between p-6 bg-gradient-to-b from-blue-950 via-slate-900 to-blue-950 z-10 hidden">
+        <div class="text-center mt-4">
+          <span class="text-xs text-slate-400 tracking-widest uppercase">KELENGKAPAN</span>
+          <h2 class="text-2xl font-bold text-white tracking-wide">SYARAT MUDAH</h2>
+          <p class="text-yellow-400 font-extrabold text-lg uppercase">Dokumen Pengajuan</p>
+          <div class="w-12 h-1 bg-yellow-400 mx-auto mt-1 rounded"></div>
+        </div>
+        <div class="my-auto space-y-3 px-2">
+          <div class="flex justify-center mb-2"><i data-lucide="files" class="w-12 h-12 text-yellow-400 animate-bounce"></i></div>
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4 divide-y divide-slate-700">
+            <div class="flex items-center gap-3 py-2.5"><i data-lucide="users" class="w-5 h-5 text-yellow-500 shrink-0"></i><span class="text-sm font-medium text-slate-200">Kartu Keluarga (KK)</span></div>
+            <div class="flex items-center gap-3 py-2.5"><i data-lucide="contact" class="w-5 h-5 text-yellow-500 shrink-0"></i><span class="text-sm font-medium text-slate-200">Kartu Tanda Penduduk (KTP)</span></div>
+            <div class="flex items-center gap-3 py-2.5"><i data-lucide="file-text" class="w-5 h-5 text-yellow-500 shrink-0"></i><span class="text-sm font-medium text-slate-200">Surat Tanah: SHM / Camat / Notaris</span></div>
+            <div class="flex items-center gap-3 py-2.5"><i data-lucide="phone" class="w-5 h-5 text-yellow-500 shrink-0"></i><span class="text-sm font-medium text-slate-200">Nomor HP Aktif</span></div>
+          </div>
+        </div>
+        <div class="text-center text-xs text-slate-400 mb-14">Proses cepat, tanpa ribet. Konsultasi GRATIS dulu.</div>
+      </div>
+
+      <!-- SLIDE 4: CTA -->
+      <div id="slide-4" class="absolute inset-0 w-full h-full flex flex-col justify-center items-center p-6 bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 z-10 hidden text-center">
+        <i data-lucide="send" class="w-16 h-16 text-yellow-400 mb-6 pulse-glow"></i>
+        <h2 class="text-2xl font-extrabold text-white">Siap Ajukan Sekarang?</h2>
+        <p class="text-slate-300 text-sm mt-2 mb-6 max-w-xs">Jangan tunda kebutuhan dana Anda. Tim Marketing BPR MILALA SS siap bantu.</p>
+        <a href="https://wa.me/6282276923388?text=Halo%20Admin%20BPR%20MILALA,%20saya%20mau%20konsultasi%20pinjaman%20jaminan%20surat%20tanah" target="_blank" class="bg-green-600 hover:bg-green-500 transition-all text-white font-bold text-base px-6 py-3.5 rounded-full flex items-center gap-3 shadow-lg pulse-glow">
+          <i data-lucide="message-circle" class="w-5 h-5"></i> Chat via WhatsApp
+        </a>
+        <p class="text-[11px] text-slate-500 mt-6">Klik tombol di atas untuk terhubung langsung</p>
+      </div>
+    </div>
+
+    <!-- Kontrol Navigasi Utama -->
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 z-30 bg-slate-950/80 backdrop-blur-md p-2 rounded-full border border-slate-800 shadow-xl">
+      <button id="prev-btn" class="bg-slate-800 hover:bg-slate-700 p-2 rounded-full transition-colors"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button id="play-pause-btn" class="bg-yellow-500 hover:bg-yellow-400 text-slate-950 p-2.5 rounded-full transition-colors"><i id="play-pause-icon" data-lucide="pause" class="w-5 h-5"></i></button>
+      <button id="next-btn" class="bg-slate-800 hover:bg-slate-700 p-2 rounded-full transition-colors"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      <button id="mute-btn" class="bg-slate-800 hover:bg-slate-700 p-2 rounded-full transition-colors"><i id="mute-icon" data-lucide="volume-x" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+</main>
+
+<script>
+const slides = document.querySelectorAll('[id^="slide-"]');
+const progressBars = document.querySelectorAll('[id^="progress-"]');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const playPauseBtn = document.getElementById('play-pause-btn');
+const playPauseIcon = document.getElementById('play-pause-icon');
+const muteBtn = document.getElementById('mute-btn');
+const muteIcon = document.getElementById('mute-icon');
+const bgMusic = document.getElementById('bg-music');
+const transitionSound = document.getElementById('transition-sound');
+
+let currentSlide = 0;
+let isPlaying = true;
+let isMuted = true;
+const slideDuration = 5000;
+let progressInterval;
+let progressValue = 0;
+
+function unmuteAndPlay() {
+  document.getElementById('tap-overlay').style.display = 'none';
+  isMuted = false;
+  bgMusic.muted = false;
+  muteIcon.setAttribute('data-lucide', 'volume-2');
+  bgMusic.play().catch(err => console.log("Audio playback error:", err));
+  lucide.createIcons();
+  resetProgress();
+}
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.add('hidden');
+    slide.classList.remove('slide-enter', 'slide-exit');
+    if (i === index) {
+      slide.classList.remove('hidden');
+      slide.classList.add('slide-enter');
+    }
+  });
+  updateProgressBar(index);
+  if (!isMuted) {
+    transitionSound.currentTime = 0;
+    transitionSound.play().catch(()=>{});
+  }
+}
+
+function updateProgressBar(index) {
+  progressBars.forEach((bar, i) => { 
+    bar.style.width = i < index ? '100%' : i === index ? `${progressValue}%` : '0%'; 
+  });
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % slides.length;
+  progressValue = 0;
+  showSlide(currentSlide);
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  progressValue = 0;
+  showSlide(currentSlide);
+}
+
+function togglePlayPause() {
+  isPlaying = !isPlaying;
+  playPauseIcon.setAttribute('data-lucide', isPlaying ? 'pause' : 'play');
+  if (isPlaying) {
+    startProgress();
+    if (!isMuted) bgMusic.play().catch(()=>{});
+  } else {
+    stopProgress();
+    bgMusic.pause();
+  }
+  lucide.createIcons();
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  bgMusic.muted = isMuted;
+  transitionSound.muted = isMuted;
+  muteIcon.setAttribute('data-lucide', isMuted ? 'volume-x' : 'volume-2');
+  if (!isMuted && isPlaying) {
+    bgMusic.play().catch(()=>{});
+  }
+  lucide.createIcons();
+}
+
+function startProgress() {
+  stopProgress();
+  progressInterval = setInterval(() => {
+    if (isPlaying) {
+      progressValue += 100 / (slideDuration / 100);
+      if (progressValue >= 100) {
+        progressValue = 0;
+        nextSlide();
+      } else {
+        progressBars[currentSlide].style.width = `${progressValue}%`;
+      }
+    }
+  }, 100);
+}
+
+function stopProgress() { clearInterval(progressInterval); }
+function resetProgress() { progressValue = 0; startProgress(); }
+
+nextBtn.addEventListener('click', nextSlide);
+prevBtn.addEventListener('click', prevSlide);
+playPauseBtn.addEventListener('click', togglePlayPause);
+muteBtn.addEventListener('click', toggleMute);
+
+window.onload = () => {
+  lucide.createIcons();
+  showSlide(0);
+  bgMusic.muted = true;
+  // Memulai slide otomatis meskipun audio masih tertahan izin browser
+  startProgress(); 
+};
+</script>
+</body>
+</html>
